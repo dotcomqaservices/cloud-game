@@ -162,6 +162,22 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func saveCompleteTheme() {
+        Task {
+            let wallpapers = [
+                Renderer.wallpaper(self, home: false),
+                Renderer.wallpaper(self, home: true)
+            ].compactMap { $0 }
+            let images = wallpapers + Renderer.icons(self)
+            let result = await PhotoSaver.save(images)
+            if result.hasPrefix("Saved ") {
+                message = "\(result)\nNext: set the wallpapers from Photos and assign icons with Shortcuts."
+            } else {
+                message = result
+            }
+        }
+    }
+
     private func syncWidgetSnapshot() {
         let currentTheme = theme
         let snapshot = AppSnapshot(

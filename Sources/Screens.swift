@@ -117,6 +117,16 @@ struct ThemesTab: View {
                             PreviewScreen(theme: model.theme, mode: .home, scale: 0.38)
                         }
 
+                        VStack(spacing: 8) {
+                            ActionButton(title: "Save complete theme to Photos") {
+                                model.saveCompleteTheme()
+                            }
+                            Text("Exports both wallpapers and your selected icons. iOS requires manual setup afterward.")
+                                .font(.footnote)
+                                .foregroundStyle(.white.opacity(0.72))
+                                .multilineTextAlignment(.center)
+                        }
+
                         TextField("Search themes", text: $searchText)
                             .textFieldStyle(.plain)
                             .padding(12)

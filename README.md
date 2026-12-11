@@ -9,6 +9,7 @@ An iOS theme studio for creating coordinated wallpapers, icon packs, and a small
 - Browse icon collections, choose individual symbols, and save a coordinated icon pack to Photos.
 - Follow the in-app setup guide to assign custom icons with Apple Shortcuts.
 - Name, feed, and play with Theme Pet. Add its WidgetKit widget to the Home Screen or Lock Screen.
+- Use the Dotcom.qa orbital mark as the app icon.
 
 ## Build
 
