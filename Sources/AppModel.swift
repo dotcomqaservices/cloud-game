@@ -1,15 +1,20 @@
 import SwiftUI
+import WidgetKit
 
 @MainActor
 final class AppModel: ObservableObject {
     @Published var selectedID: String {
-        didSet { UserDefaults.standard.set(selectedID, forKey: "selectedID") }
+        didSet {
+            UserDefaults.standard.set(selectedID, forKey: "selectedID")
+            syncWidgetSnapshot()
+        }
     }
     @Published var customThemes: [Theme] {
         didSet {
             if let data = try? JSONEncoder().encode(customThemes) {
                 UserDefaults.standard.set(data, forKey: "customThemes")
             }
+            syncWidgetSnapshot()
         }
     }
     @Published var wallpaperStyle: WallpaperStyle {
@@ -33,6 +38,21 @@ final class AppModel: ObservableObject {
     @Published var selectedSymbols: [String] {
         didSet { UserDefaults.standard.set(selectedSymbols, forKey: "selectedSymbols") }
     }
+    @Published var petName: String {
+        didSet { UserDefaults.standard.set(petName, forKey: "petName") }
+    }
+    @Published var petHappiness: Int {
+        didSet {
+            UserDefaults.standard.set(petHappiness, forKey: "petHappiness")
+            syncWidgetSnapshot()
+        }
+    }
+    @Published var petEnergy: Int {
+        didSet {
+            UserDefaults.standard.set(petEnergy, forKey: "petEnergy")
+            syncWidgetSnapshot()
+        }
+    }
     @Published var message: String?
 
     init() {
@@ -51,6 +71,10 @@ final class AppModel: ObservableObject {
         iconStyle = IconStyle(rawValue: d.string(forKey: "iconStyle") ?? "") ?? .plain
         glyphScale = d.object(forKey: "glyphScale") as? Double ?? 0.46
         selectedSymbols = d.stringArray(forKey: "selectedSymbols") ?? Theme.defaultSymbols
+        petName = d.string(forKey: "petName") ?? "Mochi"
+        petHappiness = d.object(forKey: "petHappiness") as? Int ?? 58
+        petEnergy = d.object(forKey: "petEnergy") as? Int ?? 76
+        syncWidgetSnapshot()
     }
 
     var allThemes: [Theme] { Theme.builtIn + customThemes }
@@ -81,6 +105,38 @@ final class AppModel: ObservableObject {
         selectedSymbols = Theme.symbolCatalog.filter { chosen.contains($0) }
     }
 
+    func addIconCollection(_ collection: IconCollection) {
+        let chosen = Set(selectedSymbols).union(collection.symbols)
+        selectedSymbols = Theme.symbolCatalog.filter { chosen.contains($0) }
+    }
+
+    var petMood: String {
+        if petEnergy < 25 { return "Sleepy" }
+        if petHappiness >= 82 { return "Thriving" }
+        if petHappiness < 35 { return "Needs a little love" }
+        return "Happy"
+    }
+
+    func feedPet() {
+        petHappiness = min(100, petHappiness + 12)
+        petEnergy = min(100, petEnergy + 6)
+        message = "\(petName) enjoyed a snack."
+    }
+
+    func playWithPet() {
+        guard petEnergy >= 12 else {
+            message = "\(petName) is sleepy. Give them a little rest."
+            return
+        }
+        petHappiness = min(100, petHappiness + 15)
+        petEnergy = max(0, petEnergy - 12)
+        message = "\(petName) had fun playing with you."
+    }
+
+    func refreshWidget() {
+        syncWidgetSnapshot()
+    }
+
     func resetOptions() {
         wallpaperStyle = .gradient
         lockDim = 0
@@ -104,5 +160,24 @@ final class AppModel: ObservableObject {
             let images = Renderer.icons(self)
             message = await PhotoSaver.save(images)
         }
+    }
+
+    private func syncWidgetSnapshot() {
+        let currentTheme = theme
+        let snapshot = AppSnapshot(
+            themeName: currentTheme.name,
+            wallpaperColors: currentTheme.wallpaperHex,
+            accentColor: currentTheme.accentHex,
+            petName: petName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Mochi" : petName,
+            petMood: petMood,
+            petHappiness: petHappiness,
+            petEnergy: petEnergy
+        )
+        guard let data = try? JSONEncoder().encode(snapshot),
+              let defaults = UserDefaults(suiteName: AppSnapshot.appGroupIdentifier) else {
+            return
+        }
+        defaults.set(data, forKey: AppSnapshot.storageKey)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
