@@ -34,9 +34,9 @@ jobs:
         run: |
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/GameApp.app Payload/
-          zip -qr GameApp-unsigned.ipa Payload
+          zip -qr DotcomThemes-build-${{ github.run_number }}.ipa Payload
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GameApp-unsigned-ipa
-          path: GameApp-unsigned.ipa
+          name: DotcomThemes-build-${{ github.run_number }}-ipa
+          path: DotcomThemes-build-${{ github.run_number }}.ipa

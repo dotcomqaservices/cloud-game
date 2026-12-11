@@ -5,7 +5,7 @@ An iOS app that lets you pick a theme and saves matching wallpapers and icon pac
 ## Build the unsigned IPA
 
 1. Open the repo's Actions tab, choose "Build unsigned IPA", and tap Run workflow. It also runs on every push to `main`.
-2. When it finishes (about 5 minutes), open the run and download the artifact `GameApp-unsigned-ipa`. Unzip it to get `GameApp-unsigned.ipa`.
+2. When it finishes (about 5 minutes), open the run and download the artifact `DotcomThemes-build-NUMBER-ipa`. Unzip it to get `DotcomThemes-build-NUMBER.ipa`.
 3. Sign and install it with your own tool.
 
 ## Customize
