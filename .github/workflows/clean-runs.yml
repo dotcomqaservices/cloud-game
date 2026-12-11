@@ -1,0 +1,33 @@
+name: Clean old runs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete every run except the newest successful build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          THIS_RUN: ${{ github.run_id }}
+        run: |
+          keep=$(gh api "repos/$REPO/actions/workflows/build-ipa.yml/runs?status=success&per_page=1" -q '.workflow_runs[0].id')
+          if [ -z "$keep" ] || [ "$keep" = "null" ]; then
+            echo "No successful build found, nothing deleted."
+            exit 1
+          fi
+          echo "Keeping build run $keep"
+          gh api --paginate "repos/$REPO/actions/runs?per_page=100" -q '.workflow_runs[].id' | while read -r id; do
+            if [ "$id" != "$keep" ] && [ "$id" != "$THIS_RUN" ]; then
+              if gh api -X DELETE "repos/$REPO/actions/runs/$id" >/dev/null 2>&1; then
+                echo "Deleted $id"
+              else
+                echo "Could not delete $id (still running?)"
+              fi
+            fi
+          done
