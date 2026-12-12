@@ -27,17 +27,7 @@ struct WallpaperView: View {
             case .solid:
                 theme.wallpaper[1]
             case .gradient:
-                LinearGradient(colors: theme.wallpaper, startPoint: .top, endPoint: .bottom)
-                Circle()
-                    .fill(theme.accent.opacity(0.16))
-                    .frame(width: 420, height: 420)
-                    .offset(x: 150, y: -250)
-                    .blur(radius: CGFloat(softness))
-                Circle()
-                    .fill(theme.accent.opacity(0.10))
-                    .frame(width: 520, height: 520)
-                    .offset(x: -170, y: 280)
-                    .blur(radius: CGFloat(softness) * 1.3)
+                ThemeArtworkView(theme: theme, softness: softness)
             case .circles:
                 LinearGradient(colors: theme.wallpaper, startPoint: .top, endPoint: .bottom)
                 ZStack {
@@ -54,6 +44,177 @@ struct WallpaperView: View {
         }
         .frame(width: 430, height: 932)
         .clipped()
+    }
+}
+
+struct ThemeCoverView: View {
+    let theme: Theme
+
+    var body: some View {
+        ThemeArtworkView(theme: theme, softness: 3)
+            .clipped()
+    }
+}
+
+private struct ThemeArtworkView: View {
+    let theme: Theme
+    let softness: Double
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                LinearGradient(
+                    colors: theme.wallpaper,
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                motif(in: geometry.size)
+            }
+            .clipped()
+        }
+        .allowsHitTesting(false)
+    }
+
+    @ViewBuilder
+    private func motif(in size: CGSize) -> some View {
+        switch theme.wallpaperMotif {
+        case .glow:
+            Circle()
+                .fill(theme.accent.opacity(0.18))
+                .frame(width: size.width * 0.98, height: size.width * 0.98)
+                .offset(x: size.width * 0.34, y: -size.height * 0.24)
+                .blur(radius: softness)
+            Circle()
+                .fill(theme.iconColors[0].opacity(0.16))
+                .frame(width: size.width * 1.2, height: size.width * 1.2)
+                .offset(x: -size.width * 0.42, y: size.height * 0.34)
+                .blur(radius: softness * 1.3)
+
+        case .aurora:
+            Ellipse()
+                .fill(LinearGradient(colors: [theme.accent.opacity(0.44), theme.iconColors[0].opacity(0.08)], startPoint: .leading, endPoint: .trailing))
+                .frame(width: size.width * 1.5, height: size.height * 0.34)
+                .rotationEffect(.degrees(-22))
+                .offset(x: -size.width * 0.06, y: -size.height * 0.18)
+                .blur(radius: softness + 8)
+            Ellipse()
+                .fill(LinearGradient(colors: [theme.iconColors[1].opacity(0.08), theme.accent.opacity(0.32)], startPoint: .leading, endPoint: .trailing))
+                .frame(width: size.width * 1.55, height: size.height * 0.28)
+                .rotationEffect(.degrees(18))
+                .offset(x: size.width * 0.13, y: size.height * 0.02)
+                .blur(radius: softness + 12)
+
+        case .bloom:
+            ForEach(0..<3, id: \.self) { index in
+                ZStack {
+                    ForEach(0..<6, id: \.self) { petal in
+                        Ellipse()
+                            .fill(theme.accent.opacity(0.24))
+                            .frame(width: size.width * 0.09, height: size.width * 0.19)
+                            .offset(y: -size.width * 0.085)
+                            .rotationEffect(.degrees(Double(petal) * 60))
+                    }
+                    Circle()
+                        .fill(theme.iconColors[0].opacity(0.72))
+                        .frame(width: size.width * 0.075, height: size.width * 0.075)
+                }
+                .frame(width: size.width * 0.28, height: size.width * 0.28)
+                .position(
+                    x: size.width * CGFloat([0.24, 0.78, 0.62][index]),
+                    y: size.height * CGFloat([0.22, 0.46, 0.78][index])
+                )
+                .blur(radius: softness * 0.16)
+            }
+
+        case .orbit:
+            ZStack {
+                ForEach(0..<5, id: \.self) { index in
+                    Circle()
+                        .stroke(theme.accent.opacity(0.24 - Double(index) * 0.025), lineWidth: max(1, size.width * 0.006))
+                        .frame(
+                            width: size.width * (0.42 + CGFloat(index) * 0.18),
+                            height: size.width * (0.42 + CGFloat(index) * 0.18)
+                        )
+                }
+                Circle()
+                    .fill(theme.accent)
+                    .frame(width: size.width * 0.07, height: size.width * 0.07)
+                    .offset(x: size.width * 0.18, y: -size.width * 0.1)
+                Circle()
+                    .fill(theme.iconColors[0])
+                    .frame(width: size.width * 0.035, height: size.width * 0.035)
+                    .offset(x: -size.width * 0.16, y: size.width * 0.12)
+            }
+            .offset(x: size.width * 0.1, y: size.height * 0.03)
+            .blur(radius: softness * 0.12)
+
+        case .dunes:
+            Ellipse()
+                .fill(theme.accent.opacity(0.24))
+                .frame(width: size.width * 1.65, height: size.height * 0.42)
+                .rotationEffect(.degrees(-8))
+                .offset(x: -size.width * 0.2, y: size.height * 0.31)
+            Ellipse()
+                .fill(theme.iconColors[0].opacity(0.35))
+                .frame(width: size.width * 1.7, height: size.height * 0.38)
+                .rotationEffect(.degrees(9))
+                .offset(x: size.width * 0.24, y: size.height * 0.43)
+            Ellipse()
+                .fill(theme.iconColors[1].opacity(0.42))
+                .frame(width: size.width * 1.75, height: size.height * 0.34)
+                .rotationEffect(.degrees(-5))
+                .offset(x: -size.width * 0.12, y: size.height * 0.54)
+
+        case .grid:
+            Canvas { context, canvasSize in
+                var path = Path()
+                let spacing = max(18, canvasSize.width / 9)
+                stride(from: 0, through: canvasSize.width, by: spacing).forEach { x in
+                    path.move(to: CGPoint(x: x, y: 0))
+                    path.addLine(to: CGPoint(x: x, y: canvasSize.height))
+                }
+                stride(from: 0, through: canvasSize.height, by: spacing).forEach { y in
+                    path.move(to: CGPoint(x: 0, y: y))
+                    path.addLine(to: CGPoint(x: canvasSize.width, y: y))
+                }
+                context.stroke(path, with: .color(theme.accent.opacity(0.2)), lineWidth: 1)
+            }
+            Circle()
+                .fill(theme.accent.opacity(0.48))
+                .frame(width: size.width * 0.18, height: size.width * 0.18)
+                .blur(radius: softness + 4)
+                .offset(x: size.width * 0.25, y: -size.height * 0.2)
+
+        case .clouds:
+            ForEach(0..<4, id: \.self) { index in
+                Circle()
+                    .fill(theme.accent.opacity(0.2))
+                    .frame(width: size.width * (0.42 + CGFloat(index % 2) * 0.12))
+                    .position(
+                        x: size.width * CGFloat([0.15, 0.82, 0.34, 0.68][index]),
+                        y: size.height * CGFloat([0.2, 0.36, 0.68, 0.82][index])
+                    )
+                    .blur(radius: softness + 10)
+            }
+
+        case .waves:
+            ForEach(0..<5, id: \.self) { index in
+                Ellipse()
+                    .stroke(theme.accent.opacity(0.2 + Double(index) * 0.035), lineWidth: max(1, size.width * 0.008))
+                    .frame(width: size.width * (0.58 + CGFloat(index) * 0.24), height: size.height * (0.18 + CGFloat(index) * 0.06))
+                    .rotationEffect(.degrees(-18))
+                    .offset(x: size.width * 0.06, y: size.height * (0.14 + CGFloat(index) * 0.06))
+            }
+
+        case .prism:
+            ForEach(0..<4, id: \.self) { index in
+                RoundedRectangle(cornerRadius: size.width * 0.08, style: .continuous)
+                    .stroke(theme.accent.opacity(0.16 + Double(index) * 0.04), lineWidth: max(2, size.width * 0.018))
+                    .frame(width: size.width * (0.48 + CGFloat(index) * 0.22), height: size.height * (0.22 + CGFloat(index) * 0.16))
+                    .rotationEffect(.degrees(Double(index) * 17 - 25))
+                    .offset(x: size.width * CGFloat(index % 2 == 0 ? -0.16 : 0.16), y: size.height * 0.04)
+            }
+        }
     }
 }
 
@@ -86,6 +247,15 @@ struct IconView: View {
                     .fill(Color.white.opacity(0.18))
                     .frame(width: size * 0.68, height: size * 0.68)
                 glyph
+            case .neon:
+                RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
+                    .fill(Color.black.opacity(0.34))
+                    .frame(width: size * 0.78, height: size * 0.78)
+                RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
+                    .stroke(theme.accent.opacity(0.85), lineWidth: max(1, size * 0.035))
+                    .frame(width: size * 0.78, height: size * 0.78)
+                    .shadow(color: theme.accent.opacity(0.7), radius: size * 0.12)
+                glyph.shadow(color: theme.accent.opacity(0.9), radius: size * 0.16)
             }
         }
         .frame(width: size, height: size)

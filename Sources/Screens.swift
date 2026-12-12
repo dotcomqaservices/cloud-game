@@ -193,7 +193,7 @@ struct ThemesTab: View {
         } label: {
             VStack(alignment: .leading, spacing: 8) {
                 ZStack(alignment: .bottomLeading) {
-                    LinearGradient(colors: t.wallpaper, startPoint: .topLeading, endPoint: .bottomTrailing)
+                    ThemeCoverView(theme: t)
                         .frame(height: 76)
                     Image(systemName: "sparkles")
                         .font(.title3)
@@ -345,11 +345,7 @@ struct WallpapersTab: View {
                                             model.selectedID = theme.id
                                         } label: {
                                             VStack(alignment: .leading, spacing: 6) {
-                                                LinearGradient(
-                                                    colors: theme.wallpaper,
-                                                    startPoint: .topLeading,
-                                                    endPoint: .bottomTrailing
-                                                )
+                                                ThemeCoverView(theme: theme)
                                                 .overlay(alignment: .topTrailing) {
                                                     if theme.id == model.selectedID {
                                                         Image(systemName: "checkmark.circle.fill")

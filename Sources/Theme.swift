@@ -27,27 +27,53 @@ extension Color {
 
 // MARK: - Theme
 
+enum WallpaperMotif: String, Codable {
+    case glow
+    case aurora
+    case bloom
+    case orbit
+    case dunes
+    case grid
+    case clouds
+    case waves
+    case prism
+}
+
 struct Theme: Identifiable, Codable, Equatable {
     let id: String
     let name: String
     let wallpaperHex: [UInt32]
     let iconHex: [UInt32]
     let accentHex: UInt32
+    let categoryName: String?
+    let motif: WallpaperMotif?
 
-    init(_ id: String, _ name: String, wallpaper: [UInt32], icon: [UInt32], accent: UInt32) {
+    init(
+        _ id: String,
+        _ name: String,
+        wallpaper: [UInt32],
+        icon: [UInt32],
+        accent: UInt32,
+        category: String? = nil,
+        motif: WallpaperMotif? = nil
+    ) {
         self.id = id
         self.name = name
         self.wallpaperHex = wallpaper
         self.iconHex = icon
         self.accentHex = accent
+        self.categoryName = category
+        self.motif = motif
     }
 
     var wallpaper: [Color] { wallpaperHex.map { Color(hex: $0) } }
     var iconColors: [Color] { iconHex.map { Color(hex: $0) } }
     var accent: Color { Color(hex: accentHex) }
+    var wallpaperMotif: WallpaperMotif { motif ?? .glow }
     var isCustom: Bool { id.hasPrefix("custom-") }
     var category: String {
         if isCustom { return "Custom" }
+        if let categoryName { return categoryName }
         switch id {
         case "midnight", "graphite": return "Dark"
         case "forest", "mint", "sage": return "Nature"
@@ -107,7 +133,63 @@ struct Theme: Identifiable, Codable, Equatable {
               icon: [0xFF9B55, 0xC74232], accent: 0xFFF0D9),
         Theme("sage", "Sage Garden",
               wallpaper: [0x9CBD8A, 0x557955, 0x203B35],
-              icon: [0xA8C892, 0x4C775A], accent: 0xF0F8E7)
+              icon: [0xA8C892, 0x4C775A], accent: 0xF0F8E7),
+        Theme("petal-hour", "Petal Hour",
+              wallpaper: [0xF8D9E4, 0xCB86A4, 0x54314C],
+              icon: [0xF0AFC8, 0xA8567D], accent: 0xFFF0F5,
+              category: "Floral", motif: .bloom),
+        Theme("skyline-aurora", "Skyline Aurora",
+              wallpaper: [0x172B4D, 0x237B91, 0x372D72],
+              icon: [0x4DD8D0, 0x7765D8], accent: 0xC6FFF5,
+              category: "Cosmic", motif: .aurora),
+        Theme("paper-cloud", "Paper Clouds",
+              wallpaper: [0xF4EFFF, 0xB8C6E8, 0x636F9A],
+              icon: [0xD6C5F5, 0x8096C9], accent: 0xFFFFFF,
+              category: "Pastel", motif: .clouds),
+        Theme("dune-silk", "Dune Silk",
+              wallpaper: [0xF4D7A1, 0xC48657, 0x573B3A],
+              icon: [0xF2C477, 0xA75E42], accent: 0xFFF2D5,
+              category: "Desert", motif: .dunes),
+        Theme("deep-orbit", "Deep Orbit",
+              wallpaper: [0x182044, 0x3D3B78, 0x090D25],
+              icon: [0x7079D8, 0x2C3976], accent: 0xD7D8FF,
+              category: "Cosmic", motif: .orbit),
+        Theme("prism-play", "Prism Play",
+              wallpaper: [0xF3A5DA, 0x7F77E8, 0x37B9C8],
+              icon: [0xEC8CCF, 0x625CDD], accent: 0xFFF1FB,
+              category: "Geometric", motif: .prism),
+        Theme("lagoon-glass", "Lagoon Glass",
+              wallpaper: [0x8DE5D3, 0x318FA5, 0x183B65],
+              icon: [0x7AE1D7, 0x367EA8], accent: 0xE2FFFA,
+              category: "Cool", motif: .waves),
+        Theme("meadow-mosaic", "Meadow Mosaic",
+              wallpaper: [0xCBE98D, 0x5EAD78, 0x28534D],
+              icon: [0xB5DC75, 0x428B69], accent: 0xF4FFD9,
+              category: "Nature", motif: .grid),
+        Theme("velvet-comet", "Velvet Comet",
+              wallpaper: [0x593967, 0xAD4E81, 0x1E193A],
+              icon: [0xD67CB1, 0x693F9B], accent: 0xFFE5F5,
+              category: "Dark", motif: .orbit),
+        Theme("candy-studio", "Candy Studio",
+              wallpaper: [0xFFD1DA, 0xF69CB9, 0x855EA7],
+              icon: [0xFFB2CA, 0xC275B4], accent: 0xFFF4F7,
+              category: "Pastel", motif: .prism),
+        Theme("emberline", "Emberline",
+              wallpaper: [0xF5A047, 0xD14F48, 0x42233D],
+              icon: [0xFFC15B, 0xC64651], accent: 0xFFF1D8,
+              category: "Warm", motif: .grid),
+        Theme("blue-hour", "Blue Hour",
+              wallpaper: [0xA6C8F0, 0x506FAB, 0x1E315D],
+              icon: [0x9FCBF7, 0x45669F], accent: 0xE7F4FF,
+              category: "Cool", motif: .clouds),
+        Theme("botanical-ink", "Botanical Ink",
+              wallpaper: [0x708477, 0x354A46, 0x121F25],
+              icon: [0x9BB89A, 0x435F56], accent: 0xE8F4D9,
+              category: "Nature", motif: .bloom),
+        Theme("neon-terrace", "Neon Terrace",
+              wallpaper: [0x171A32, 0x40356D, 0x0C1124],
+              icon: [0x6BE6DF, 0xD263F1], accent: 0xD2FFF8,
+              category: "Dark", motif: .grid)
     ]
 
     static let symbolCatalog = [
@@ -118,12 +200,20 @@ struct Theme: Identifiable, Codable, Equatable {
         "clock.fill", "cart.fill", "book.fill", "gamecontroller.fill",
         "creditcard.fill", "mic.fill", "globe", "folder.fill",
         "person.2.fill", "bubble.left.and.bubble.right.fill", "video.fill",
-        "paintpalette.fill", "pencil.tip.crop.circle", "magnifyingglass", "lock.fill"
+        "paintpalette.fill", "pencil.tip.crop.circle", "magnifyingglass", "lock.fill",
+        "airplane", "car.fill", "tram.fill", "location.fill",
+        "sun.max.fill", "moon.fill", "leaf.fill", "drop.fill",
+        "book.closed.fill", "graduationcap.fill", "briefcase.fill", "chart.bar.fill",
+        "fork.knife", "cup.and.saucer.fill", "bed.double.fill", "figure.walk",
+        "sparkles", "cloud.fill", "camera.macro", "tent.fill"
     ]
 
     static let defaultSymbols = Array(symbolCatalog.prefix(12))
 
-    static let themeCategories = ["All", "Warm", "Cool", "Nature", "Dark", "Custom"]
+    static let themeCategories = [
+        "All", "Warm", "Cool", "Nature", "Dark", "Pastel",
+        "Floral", "Cosmic", "Desert", "Geometric", "Custom"
+    ]
 
     static let iconCollections: [IconCollection] = [
         IconCollection(name: "Essentials", symbols: defaultSymbols),
@@ -142,6 +232,18 @@ struct Theme: Identifiable, Codable, Equatable {
         IconCollection(name: "Tools", symbols: [
             "gearshape.fill", "folder.fill", "magnifyingglass", "globe",
             "bell.fill", "lock.fill"
+        ]),
+        IconCollection(name: "Travel", symbols: [
+            "airplane", "car.fill", "tram.fill", "location.fill", "tent.fill", "map.fill"
+        ]),
+        IconCollection(name: "Nature", symbols: [
+            "leaf.fill", "sun.max.fill", "moon.fill", "drop.fill", "cloud.fill", "sparkles"
+        ]),
+        IconCollection(name: "Work", symbols: [
+            "briefcase.fill", "chart.bar.fill", "calendar", "envelope.fill", "folder.fill", "globe"
+        ]),
+        IconCollection(name: "Wellness", symbols: [
+            "figure.walk", "bed.double.fill", "cup.and.saucer.fill", "heart.fill", "sun.max.fill", "moon.fill"
         ])
     ]
 }
@@ -171,5 +273,6 @@ enum IconStyle: String, CaseIterable, Identifiable {
     case plain = "Plain"
     case circle = "Circle"
     case tile = "Tile"
+    case neon = "Neon"
     var id: String { rawValue }
 }
