@@ -199,6 +199,18 @@ struct ThemesTab: View {
                         .font(.title3)
                         .foregroundStyle(t.accent)
                         .padding(10)
+                    HStack(spacing: -5) {
+                        ForEach(["camera.fill", "message.fill", "gearshape.fill"], id: \.self) { symbol in
+                            IconView(theme: t, symbol: symbol, size: 30, style: .glossy, glyphScale: 0.4)
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(Color.white.opacity(0.72), lineWidth: 1)
+                                }
+                        }
+                    }
+                    .padding(6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                     if t.id == model.selectedID {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(.white)
@@ -430,7 +442,7 @@ struct IconsTab: View {
                                     Text(s.rawValue).tag(s)
                                 }
                             }
-                            .pickerStyle(.segmented)
+                            .pickerStyle(.menu)
 
                             SliderRow(title: "Symbol size", value: $model.glyphScale,
                                       range: 0.3...0.62, valueText: "\(Int(model.glyphScale * 100))%")

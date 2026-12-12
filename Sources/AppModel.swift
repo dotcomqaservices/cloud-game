@@ -68,7 +68,7 @@ final class AppModel: ObservableObject {
         lockDim = d.object(forKey: "lockDim") as? Double ?? 0
         homeDim = d.object(forKey: "homeDim") as? Double ?? 0.25
         softness = d.object(forKey: "softness") as? Double ?? 30
-        iconStyle = IconStyle(rawValue: d.string(forKey: "iconStyle") ?? "") ?? .plain
+        iconStyle = IconStyle(rawValue: d.string(forKey: "iconStyle") ?? "") ?? .glossy
         glyphScale = d.object(forKey: "glyphScale") as? Double ?? 0.46
         selectedSymbols = d.stringArray(forKey: "selectedSymbols") ?? Theme.defaultSymbols
         petName = d.string(forKey: "petName") ?? "Mochi"
@@ -142,7 +142,7 @@ final class AppModel: ObservableObject {
         lockDim = 0
         homeDim = 0.25
         softness = 30
-        iconStyle = .plain
+        iconStyle = .glossy
         glyphScale = 0.46
         selectedSymbols = Theme.defaultSymbols
     }

@@ -4,7 +4,7 @@ An iOS theme studio for creating coordinated wallpapers, icon packs, and a small
 
 ## Features
 
-- Browse and search 31 built-in art-directed themes across warm, cool, floral, cosmic, desert, pastel, and geometric collections, or make and save a custom theme.
+- Browse and search 37 built-in themes, including six original photo-based packs with matching glossy icons, or make and save a custom theme.
 - Preview and save matching Lock Screen and Home Screen wallpapers.
 - Browse icon collections, choose individual symbols, and save a coordinated icon pack to Photos.
 - Follow the in-app setup guide to assign custom icons with Apple Shortcuts.

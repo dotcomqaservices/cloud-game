@@ -47,6 +47,7 @@ struct Theme: Identifiable, Codable, Equatable {
     let accentHex: UInt32
     let categoryName: String?
     let motif: WallpaperMotif?
+    let wallpaperAssetName: String?
 
     init(
         _ id: String,
@@ -55,7 +56,8 @@ struct Theme: Identifiable, Codable, Equatable {
         icon: [UInt32],
         accent: UInt32,
         category: String? = nil,
-        motif: WallpaperMotif? = nil
+        motif: WallpaperMotif? = nil,
+        wallpaperAsset: String? = nil
     ) {
         self.id = id
         self.name = name
@@ -64,6 +66,7 @@ struct Theme: Identifiable, Codable, Equatable {
         self.accentHex = accent
         self.categoryName = category
         self.motif = motif
+        self.wallpaperAssetName = wallpaperAsset
     }
 
     var wallpaper: [Color] { wallpaperHex.map { Color(hex: $0) } }
@@ -189,7 +192,31 @@ struct Theme: Identifiable, Codable, Equatable {
         Theme("neon-terrace", "Neon Terrace",
               wallpaper: [0x171A32, 0x40356D, 0x0C1124],
               icon: [0x6BE6DF, 0xD263F1], accent: 0xD2FFF8,
-              category: "Dark", motif: .grid)
+              category: "Dark", motif: .grid),
+        Theme("garden-bloom", "Garden Bloom",
+              wallpaper: [0xF6D8E6, 0xD884A2, 0x4C2F3F],
+              icon: [0xF3AAC8, 0xA94A77], accent: 0xFFF0F6,
+              category: "Photo", motif: .bloom, wallpaperAsset: "GardenBloom"),
+        Theme("tidal-glass", "Tidal Glass",
+              wallpaper: [0x53CECE, 0x187B9D, 0x14365D],
+              icon: [0x55DDE0, 0x167FA3], accent: 0xEAFFFC,
+              category: "Photo", motif: .waves, wallpaperAsset: "TidalGlass"),
+        Theme("dune-afterglow", "Dune Afterglow",
+              wallpaper: [0xFFCC80, 0xC36A3C, 0x292344],
+              icon: [0xF4AD5B, 0xA64E3F], accent: 0xFFF2DB,
+              category: "Photo", motif: .dunes, wallpaperAsset: "DuneAfterglow"),
+        Theme("fogwood", "Fogwood",
+              wallpaper: [0x819C83, 0x385B50, 0x101F20],
+              icon: [0xA6C6A4, 0x416A5B], accent: 0xEFF9E8,
+              category: "Photo", motif: .clouds, wallpaperAsset: "Fogwood"),
+        Theme("celestial-ink", "Celestial Ink",
+              wallpaper: [0x172345, 0x1B607A, 0x0A1022],
+              icon: [0x5C74CB, 0x24A0BC], accent: 0xE1E9FF,
+              category: "Photo", motif: .orbit, wallpaperAsset: "CelestialInk"),
+        Theme("obsidian-veil", "Obsidian Veil",
+              wallpaper: [0x332D33, 0x15161B, 0x050608],
+              icon: [0xC49969, 0x43414D], accent: 0xEAD8C2,
+              category: "Photo", motif: .glow, wallpaperAsset: "ObsidianVeil")
     ]
 
     static let symbolCatalog = [
@@ -205,13 +232,15 @@ struct Theme: Identifiable, Codable, Equatable {
         "sun.max.fill", "moon.fill", "leaf.fill", "drop.fill",
         "book.closed.fill", "graduationcap.fill", "briefcase.fill", "chart.bar.fill",
         "fork.knife", "cup.and.saucer.fill", "bed.double.fill", "figure.walk",
-        "sparkles", "cloud.fill", "camera.macro", "tent.fill"
+        "sparkles", "cloud.fill", "camera.macro", "tent.fill",
+        "iphone.gen3", "ipad.gen2", "headphones", "tv.fill",
+        "lightbulb.fill", "alarm.fill", "wallet.pass.fill", "building.2.fill"
     ]
 
     static let defaultSymbols = Array(symbolCatalog.prefix(12))
 
     static let themeCategories = [
-        "All", "Warm", "Cool", "Nature", "Dark", "Pastel",
+        "All", "Photo", "Warm", "Cool", "Nature", "Dark", "Pastel",
         "Floral", "Cosmic", "Desert", "Geometric", "Custom"
     ]
 
@@ -244,6 +273,12 @@ struct Theme: Identifiable, Codable, Equatable {
         ]),
         IconCollection(name: "Wellness", symbols: [
             "figure.walk", "bed.double.fill", "cup.and.saucer.fill", "heart.fill", "sun.max.fill", "moon.fill"
+        ]),
+        IconCollection(name: "Digital", symbols: [
+            "iphone.gen3", "ipad.gen2", "headphones", "tv.fill", "creditcard.fill", "globe"
+        ]),
+        IconCollection(name: "Home", symbols: [
+            "house.fill", "lightbulb.fill", "bed.double.fill", "cup.and.saucer.fill", "person.2.fill", "tv.fill"
         ])
     ]
 }
@@ -274,5 +309,6 @@ enum IconStyle: String, CaseIterable, Identifiable {
     case circle = "Circle"
     case tile = "Tile"
     case neon = "Neon"
+    case glossy = "Glossy"
     var id: String { rawValue }
 }

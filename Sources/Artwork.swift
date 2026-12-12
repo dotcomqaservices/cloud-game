@@ -62,15 +62,34 @@ private struct ThemeArtworkView: View {
 
     var body: some View {
         GeometryReader { geometry in
-            ZStack {
-                LinearGradient(
-                    colors: theme.wallpaper,
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                motif(in: geometry.size)
+            if let assetName = theme.wallpaperAssetName {
+                Image(assetName)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .overlay {
+                        LinearGradient(
+                            stops: [
+                                .init(color: theme.wallpaper[0].opacity(0.08), location: 0),
+                                .init(color: .clear, location: 0.42),
+                                .init(color: theme.wallpaper[2].opacity(0.3), location: 1)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    }
+                    .clipped()
+            } else {
+                ZStack {
+                    LinearGradient(
+                        colors: theme.wallpaper,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    motif(in: geometry.size)
+                }
+                .clipped()
             }
-            .clipped()
         }
         .allowsHitTesting(false)
     }
@@ -256,6 +275,30 @@ struct IconView: View {
                     .frame(width: size * 0.78, height: size * 0.78)
                     .shadow(color: theme.accent.opacity(0.7), radius: size * 0.12)
                 glyph.shadow(color: theme.accent.opacity(0.9), radius: size * 0.16)
+            case .glossy:
+                RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
+                    .fill(LinearGradient(colors: theme.iconColors, startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .frame(width: size * 0.93, height: size * 0.93)
+                    .shadow(color: theme.iconColors[1].opacity(0.42), radius: size * 0.09, y: size * 0.05)
+                RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
+                    .stroke(Color.white.opacity(0.38), lineWidth: max(1, size * 0.018))
+                    .frame(width: size * 0.93, height: size * 0.93)
+                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.42), Color.white.opacity(0.06), .clear],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(width: size * 0.82, height: size * 0.38)
+                    .clipShape(RoundedRectangle(cornerRadius: size * 0.2, style: .continuous))
+                    .offset(y: -size * 0.22)
+                Circle()
+                    .fill(Color.white.opacity(0.46))
+                    .frame(width: size * 0.055, height: size * 0.055)
+                    .offset(x: size * 0.31, y: -size * 0.31)
+                glyph.shadow(color: Color.black.opacity(0.3), radius: size * 0.04, y: size * 0.035)
             }
         }
         .frame(width: size, height: size)
