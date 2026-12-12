@@ -64,11 +64,11 @@ final class AppModel: ObservableObject {
         } else {
             customThemes = []
         }
-        wallpaperStyle = WallpaperStyle(rawValue: d.string(forKey: "wallpaperStyle") ?? "") ?? .gradient
+        wallpaperStyle = WallpaperStyle(rawValue: d.string(forKey: "wallpaperStyle") ?? "") ?? .photo
         lockDim = d.object(forKey: "lockDim") as? Double ?? 0
         homeDim = d.object(forKey: "homeDim") as? Double ?? 0.25
         softness = d.object(forKey: "softness") as? Double ?? 30
-        iconStyle = IconStyle(rawValue: d.string(forKey: "iconStyle") ?? "") ?? .glossy
+        iconStyle = IconStyle(rawValue: d.string(forKey: "iconStyle") ?? "") ?? .liquidGlass
         glyphScale = d.object(forKey: "glyphScale") as? Double ?? 0.46
         selectedSymbols = d.stringArray(forKey: "selectedSymbols") ?? Theme.defaultSymbols
         petName = d.string(forKey: "petName") ?? "Mochi"
@@ -138,11 +138,11 @@ final class AppModel: ObservableObject {
     }
 
     func resetOptions() {
-        wallpaperStyle = .gradient
+        wallpaperStyle = .photo
         lockDim = 0
         homeDim = 0.25
         softness = 30
-        iconStyle = .glossy
+        iconStyle = .liquidGlass
         glyphScale = 0.46
         selectedSymbols = Theme.defaultSymbols
     }

@@ -4,9 +4,9 @@ An iOS theme studio for creating coordinated wallpapers, icon packs, and a small
 
 ## Features
 
-- Browse and search 37 built-in themes, including six original photo-based packs with matching glossy icons, or make and save a custom theme.
+- Browse and search 43 built-in themes, including twelve photo packs and six featured nature collections, or make and save a custom theme.
 - Preview and save matching Lock Screen and Home Screen wallpapers.
-- Browse icon collections, choose individual symbols, and save a coordinated icon pack to Photos.
+- Choose Liquid Glass or photo-backed icons, browse 11 collections, and save the coordinated pack to Photos.
 - Follow the in-app setup guide to assign custom icons with Apple Shortcuts.
 - Name, feed, and play with Theme Pet. Add its WidgetKit widget to the Home Screen or Lock Screen.
 - Use the Dotcom.qa orbital mark as the app icon.

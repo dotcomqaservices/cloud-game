@@ -201,7 +201,7 @@ struct ThemesTab: View {
                         .padding(10)
                     HStack(spacing: -5) {
                         ForEach(["camera.fill", "message.fill", "gearshape.fill"], id: \.self) { symbol in
-                            IconView(theme: t, symbol: symbol, size: 30, style: .glossy, glyphScale: 0.4)
+                            IconView(theme: t, symbol: symbol, size: 30, style: .liquidGlass, glyphScale: 0.4)
                                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)

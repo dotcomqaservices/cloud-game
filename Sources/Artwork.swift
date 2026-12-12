@@ -26,10 +26,14 @@ struct WallpaperView: View {
             switch style {
             case .solid:
                 theme.wallpaper[1]
-            case .gradient:
+            case .photo, .gradient:
                 ThemeArtworkView(theme: theme, softness: softness)
             case .circles:
-                LinearGradient(colors: theme.wallpaper, startPoint: .top, endPoint: .bottom)
+                if theme.wallpaperAssetName != nil {
+                    ThemeArtworkView(theme: theme, softness: softness)
+                } else {
+                    LinearGradient(colors: theme.wallpaper, startPoint: .top, endPoint: .bottom)
+                }
                 ZStack {
                     ForEach(0..<6, id: \.self) { i in
                         Circle()
@@ -252,56 +256,53 @@ struct IconView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: theme.iconColors, startPoint: .topLeading, endPoint: .bottomTrailing)
+            if let assetName = theme.wallpaperAssetName {
+                Image(assetName)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size)
+            } else {
+                LinearGradient(colors: theme.iconColors, startPoint: .topLeading, endPoint: .bottomTrailing)
+            }
             switch style {
-            case .plain:
-                glyph
-            case .circle:
-                Circle()
-                    .fill(Color.white.opacity(0.18))
-                    .frame(width: size * 0.74, height: size * 0.74)
-                glyph
-            case .tile:
-                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
-                    .fill(Color.white.opacity(0.18))
-                    .frame(width: size * 0.68, height: size * 0.68)
-                glyph
-            case .neon:
-                RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
-                    .fill(Color.black.opacity(0.34))
+            case .liquidGlass:
+                RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                    .fill(Color.white.opacity(0.17))
+                    .background(
+                        .ultraThinMaterial,
+                        in: RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                    )
+                    .overlay {
+                        RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                            .stroke(Color.white.opacity(0.7), lineWidth: max(1, size * 0.018))
+                    }
                     .frame(width: size * 0.78, height: size * 0.78)
+                    .shadow(color: Color.black.opacity(0.22), radius: size * 0.07, y: size * 0.035)
                 RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
-                    .stroke(theme.accent.opacity(0.85), lineWidth: max(1, size * 0.035))
-                    .frame(width: size * 0.78, height: size * 0.78)
-                    .shadow(color: theme.accent.opacity(0.7), radius: size * 0.12)
-                glyph.shadow(color: theme.accent.opacity(0.9), radius: size * 0.16)
-            case .glossy:
-                RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
-                    .fill(LinearGradient(colors: theme.iconColors, startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .frame(width: size * 0.93, height: size * 0.93)
-                    .shadow(color: theme.iconColors[1].opacity(0.42), radius: size * 0.09, y: size * 0.05)
-                RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
-                    .stroke(Color.white.opacity(0.38), lineWidth: max(1, size * 0.018))
-                    .frame(width: size * 0.93, height: size * 0.93)
-                RoundedRectangle(cornerRadius: size * 0.2, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: [Color.white.opacity(0.42), Color.white.opacity(0.06), .clear],
+                            colors: [Color.white.opacity(0.32), Color.white.opacity(0.02), .clear],
                             startPoint: .top,
                             endPoint: .bottom
                         )
                     )
-                    .frame(width: size * 0.82, height: size * 0.38)
-                    .clipShape(RoundedRectangle(cornerRadius: size * 0.2, style: .continuous))
-                    .offset(y: -size * 0.22)
+                    .frame(width: size * 0.7, height: size * 0.3)
+                    .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
+                    .offset(y: -size * 0.23)
+                glyph.shadow(color: Color.black.opacity(0.58), radius: size * 0.055, y: size * 0.025)
+            case .photo:
                 Circle()
-                    .fill(Color.white.opacity(0.46))
-                    .frame(width: size * 0.055, height: size * 0.055)
-                    .offset(x: size * 0.31, y: -size * 0.31)
-                glyph.shadow(color: Color.black.opacity(0.3), radius: size * 0.04, y: size * 0.035)
+                    .fill(Color.black.opacity(0.22))
+                    .frame(width: size * 0.68, height: size * 0.68)
+                    .overlay {
+                        Circle().stroke(Color.white.opacity(0.48), lineWidth: max(1, size * 0.016))
+                    }
+                    .background(.ultraThinMaterial, in: Circle())
+                glyph.shadow(color: Color.black.opacity(0.7), radius: size * 0.065, y: size * 0.03)
             }
         }
         .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
     }
 }
 

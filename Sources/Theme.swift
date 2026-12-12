@@ -86,6 +86,30 @@ struct Theme: Identifiable, Codable, Equatable {
     }
 
     static let builtIn: [Theme] = [
+        Theme("canopy-rush", "Canopy Rush",
+              wallpaper: [0x8DD65C, 0x267B53, 0x0B2B24],
+              icon: [0x9AE36C, 0x238563], accent: 0xE8FFD2,
+              category: "Nature", motif: .glow, wallpaperAsset: "NatureCanopy"),
+        Theme("alpine-tide", "Alpine Tide",
+              wallpaper: [0x55D8E5, 0x2584B9, 0x132A55],
+              icon: [0x54E3E8, 0x3277D0], accent: 0xE9FCFF,
+              category: "Nature", motif: .waves, wallpaperAsset: "AlpineTide"),
+        Theme("wildflower-pop", "Wildflower Pop",
+              wallpaper: [0xFFC340, 0xF27C43, 0x346A43],
+              icon: [0xFF9D49, 0x7950C7], accent: 0xFFF5D9,
+              category: "Nature", motif: .bloom, wallpaperAsset: "WildflowerPop"),
+        Theme("mossfall", "Mossfall",
+              wallpaper: [0x55B66F, 0x197766, 0x0C3030],
+              icon: [0x6BD593, 0x247E73], accent: 0xE5FFF0,
+              category: "Nature", motif: .clouds, wallpaperAsset: "Mossfall"),
+        Theme("blue-coast", "Blue Coast",
+              wallpaper: [0x52D8DA, 0x1E80C2, 0x122C55],
+              icon: [0x48DDE0, 0x3E6DCC], accent: 0xE6FDFF,
+              category: "Nature", motif: .waves, wallpaperAsset: "BlueCoast"),
+        Theme("fern-after-rain", "Fern After Rain",
+              wallpaper: [0x9DD85D, 0x397C4B, 0x0D281F],
+              icon: [0xB2E877, 0x317E58], accent: 0xF1FFCF,
+              category: "Nature", motif: .bloom, wallpaperAsset: "FernAfterRain"),
         Theme("maroon", "Qatar Maroon",
               wallpaper: [0x8A1538, 0x4B0B20, 0x1A0309],
               icon: [0xB3204B, 0x6E0F2B], accent: 0xF2E3E8),
@@ -240,7 +264,7 @@ struct Theme: Identifiable, Codable, Equatable {
     static let defaultSymbols = Array(symbolCatalog.prefix(12))
 
     static let themeCategories = [
-        "All", "Photo", "Warm", "Cool", "Nature", "Dark", "Pastel",
+        "All", "Nature", "Photo", "Warm", "Cool", "Dark", "Pastel",
         "Floral", "Cosmic", "Desert", "Geometric", "Custom"
     ]
 
@@ -298,17 +322,15 @@ enum PreviewMode: String, CaseIterable, Identifiable {
 }
 
 enum WallpaperStyle: String, CaseIterable, Identifiable {
+    case photo = "Photo"
     case gradient = "Gradient"
     case solid = "Solid"
     case circles = "Circles"
     var id: String { rawValue }
 }
 
-enum IconStyle: String, CaseIterable, Identifiable {
-    case plain = "Plain"
-    case circle = "Circle"
-    case tile = "Tile"
-    case neon = "Neon"
-    case glossy = "Glossy"
+enum IconStyle: String, CaseIterable, Identifiable, Equatable {
+    case liquidGlass = "Liquid Glass"
+    case photo = "Photo"
     var id: String { rawValue }
 }
